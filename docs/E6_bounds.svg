@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="318" viewBox="0 0 596 318" font-family="DejaVu Sans, Arial, sans-serif" role="img"><title>What can be guaranteed for the nonlinear joint?</title><desc>Truthful fields and equilibrium start. The green interval brackets the causal optimum.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="16.00" y="24.00" text-anchor="start" font-size="12" font-weight="700" fill="#007365">E6</text>
+<text x="47.00" y="24.00" text-anchor="start" font-size="16" font-weight="700" fill="#132E44">What can be guaranteed for the nonlinear joint?</text>
+<text x="47.00" y="43.00" text-anchor="start" font-size="10.5" font-weight="400" fill="#496075">Truthful fields and equilibrium start. The green interval brackets the causal optimum.</text>
+<text x="47.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#496075">Frames incl. initialization</text>
+<text x="261.50" y="281.00" text-anchor="middle" font-size="10" font-weight="700" fill="#496075">Mission duration in seconds</text>
+<polyline points="47.00,248.00 476.00,248.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="251.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">0</text>
+<polyline points="47.00,206.00 476.00,206.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="209.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">5</text>
+<polyline points="47.00,164.00 476.00,164.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="167.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">10</text>
+<polyline points="47.00,122.00 476.00,122.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="125.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">15</text>
+<polyline points="47.00,80.00 476.00,80.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="83.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">20</text>
+<polyline points="82.75,248.00 82.75,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="82.75" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">12.08</text>
+<polyline points="154.25,248.00 154.25,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="154.25" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">12.54</text>
+<polyline points="225.75,248.00 225.75,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="225.75" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">18</text>
+<polyline points="297.25,248.00 297.25,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="297.25" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">30</text>
+<polyline points="368.75,248.00 368.75,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="368.75" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">60</text>
+<polyline points="440.25,248.00 440.25,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="440.25" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">100</text>
+<polyline points="47.00,80.00 47.00,248.00 476.00,248.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="75.75,231.20 75.75,231.20" fill="none" stroke="#007365" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="75.75" cy="231.20" r="3.1" fill="#007365"/>
+<circle cx="75.75" cy="231.20" r="3.1" fill="#007365"/>
+<rect x="86.75" y="219.80" width="6" height="6" fill="#B44319"/>
+<text x="68.75" y="234.20" text-anchor="end" font-size="10" font-weight="700" fill="#007365">2</text>
+<text x="96.75" y="225.80" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">3</text>
+<polyline points="147.25,231.20 147.25,231.20" fill="none" stroke="#007365" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="147.25" cy="231.20" r="3.1" fill="#007365"/>
+<circle cx="147.25" cy="231.20" r="3.1" fill="#007365"/>
+<rect x="158.25" y="219.80" width="6" height="6" fill="#B44319"/>
+<text x="140.25" y="234.20" text-anchor="end" font-size="10" font-weight="700" fill="#007365">2</text>
+<text x="168.25" y="225.80" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">3</text>
+<polyline points="218.75,222.80 218.75,222.80" fill="none" stroke="#007365" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="218.75" cy="222.80" r="3.1" fill="#007365"/>
+<circle cx="218.75" cy="222.80" r="3.1" fill="#007365"/>
+<rect x="229.75" y="211.40" width="6" height="6" fill="#B44319"/>
+<text x="211.75" y="225.80" text-anchor="end" font-size="10" font-weight="700" fill="#007365">3</text>
+<text x="239.75" y="217.40" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">4</text>
+<polyline points="290.25,206.00 290.25,206.00" fill="none" stroke="#007365" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="290.25" cy="206.00" r="3.1" fill="#007365"/>
+<circle cx="290.25" cy="206.00" r="3.1" fill="#007365"/>
+<rect x="301.25" y="194.60" width="6" height="6" fill="#B44319"/>
+<text x="283.25" y="209.00" text-anchor="end" font-size="10" font-weight="700" fill="#007365">5</text>
+<text x="311.25" y="200.60" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">6</text>
+<polyline points="361.75,172.40 361.75,155.60" fill="none" stroke="#007365" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="361.75" cy="172.40" r="3.1" fill="#007365"/>
+<circle cx="361.75" cy="155.60" r="3.1" fill="#007365"/>
+<rect x="372.75" y="144.20" width="6" height="6" fill="#B44319"/>
+<text x="354.75" y="167.00" text-anchor="end" font-size="10" font-weight="700" fill="#007365">9-11</text>
+<text x="382.75" y="150.20" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">12</text>
+<polyline points="433.25,122.00 433.25,105.20" fill="none" stroke="#007365" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="433.25" cy="122.00" r="3.1" fill="#007365"/>
+<circle cx="433.25" cy="105.20" r="3.1" fill="#007365"/>
+<rect x="444.25" y="85.40" width="6" height="6" fill="#B44319"/>
+<text x="426.25" y="116.60" text-anchor="end" font-size="10" font-weight="700" fill="#007365">15-17</text>
+<text x="454.25" y="91.40" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">19</text>
+<polyline points="252.00,62.00 270.00,62.00" fill="none" stroke="#007365" stroke-width="2" stroke-linejoin="round"/>
+<text x="275.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#007365">Causal bounds</text>
+<rect x="393.00" y="59.00" width="6" height="6" fill="#B44319"/>
+<text x="405.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">Fixed lower bound</text>
+<polyline points="16.00,292.00 580.00,292.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="16.00" y="309.00" text-anchor="start" font-size="10" font-weight="400" fill="#496075">A point gives an exact causal optimum. For 100 s the certified interval is 15 to 17 frames.</text>
+</svg>

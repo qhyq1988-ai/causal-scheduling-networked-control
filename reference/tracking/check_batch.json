@@ -1,0 +1,7 @@
+{
+  "assignment_checks": 700,
+  "reservation_comparisons": 28,
+  "policies": 16384,
+  "lossless": 2187,
+  "streaming_cost": 3
+}

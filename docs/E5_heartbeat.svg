@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="318" viewBox="0 0 596 318" font-family="DejaVu Sans, Arial, sans-serif" role="img"><title>When do payload permissions change the budget?</title><desc>Binary commands with D = 3 and one optional paid terminal heartbeat. All costs include the tail.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="16.00" y="24.00" text-anchor="start" font-size="12" font-weight="700" fill="#007365">E5</text>
+<text x="47.00" y="24.00" text-anchor="start" font-size="16" font-weight="700" fill="#132E44">When do payload permissions change the budget?</text>
+<text x="47.00" y="43.00" text-anchor="start" font-size="10.5" font-weight="400" fill="#496075">Binary commands with D = 3 and one optional paid terminal heartbeat. All costs include the tail.</text>
+<text x="47.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#496075">Worst-case paid frames</text>
+<text x="261.50" y="281.00" text-anchor="middle" font-size="10" font-weight="700" fill="#496075">Released batches N</text>
+<polyline points="47.00,248.00 476.00,248.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="251.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">0</text>
+<polyline points="47.00,214.40 476.00,214.40" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="217.90" text-anchor="end" font-size="10" font-weight="400" fill="#496075">3</text>
+<polyline points="47.00,180.80 476.00,180.80" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="184.30" text-anchor="end" font-size="10" font-weight="400" fill="#496075">6</text>
+<polyline points="47.00,147.20 476.00,147.20" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="150.70" text-anchor="end" font-size="10" font-weight="400" fill="#496075">9</text>
+<polyline points="47.00,113.60 476.00,113.60" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="117.10" text-anchor="end" font-size="10" font-weight="400" fill="#496075">12</text>
+<polyline points="47.00,80.00 476.00,80.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="83.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">15</text>
+<polyline points="47.00,248.00 47.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="47.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">0</text>
+<polyline points="108.29,248.00 108.29,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="108.29" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">4</text>
+<polyline points="169.57,248.00 169.57,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="169.57" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">8</text>
+<polyline points="230.86,248.00 230.86,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="230.86" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">12</text>
+<polyline points="261.50,248.00 261.50,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="261.50" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">14</text>
+<polyline points="292.14,248.00 292.14,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="292.14" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">16</text>
+<polyline points="353.43,248.00 353.43,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="353.43" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">20</text>
+<polyline points="414.71,248.00 414.71,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="414.71" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">24</text>
+<polyline points="476.00,248.00 476.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="476.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">28</text>
+<polyline points="47.00,80.00 47.00,248.00 476.00,248.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="47.00,248.00 62.32,248.00 62.32,236.80 77.64,236.80 77.64,236.80 92.96,236.80 92.96,225.60 108.29,225.60 108.29,225.60 123.61,225.60 123.61,214.40 138.93,214.40 138.93,214.40 154.25,214.40 154.25,203.20 169.57,203.20 169.57,203.20 184.89,203.20 184.89,203.20 200.21,203.20 200.21,192.00 215.54,192.00 215.54,192.00 230.86,192.00 230.86,180.80 246.18,180.80 246.18,180.80 261.50,180.80 261.50,169.60 276.82,169.60 276.82,169.60 292.14,169.60 292.14,169.60 307.46,169.60 307.46,158.40 322.79,158.40 322.79,158.40 338.11,158.40 338.11,147.20 353.43,147.20 353.43,147.20 368.75,147.20 368.75,136.00 384.07,136.00 384.07,136.00 399.39,136.00 399.39,136.00 414.71,136.00 414.71,124.80 430.04,124.80 430.04,124.80 445.36,124.80 445.36,113.60 460.68,113.60 460.68,113.60 476.00,113.60 476.00,102.40" fill="none" stroke="#132E44" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="261.50" cy="169.60" r="3.5" fill="#132E44"/>
+<circle cx="476.00" cy="102.40" r="2.7" fill="#132E44"/>
+<text x="485.00" y="100.40" text-anchor="start" font-size="10" font-weight="700" fill="#132E44">Truthful 13</text>
+<polyline points="47.00,248.00 62.32,248.00 62.32,236.80 77.64,236.80 77.64,236.80 92.96,236.80 92.96,225.60 108.29,225.60 108.29,225.60 123.61,225.60 123.61,214.40 138.93,214.40 138.93,214.40 154.25,214.40 154.25,203.20 169.57,203.20 169.57,203.20 184.89,203.20 184.89,203.20 200.21,203.20 200.21,192.00 215.54,192.00 215.54,192.00 230.86,192.00 230.86,180.80 246.18,180.80 246.18,180.80 261.50,180.80 261.50,180.80 276.82,180.80 276.82,169.60 292.14,169.60 292.14,169.60 307.46,169.60 307.46,158.40 322.79,158.40 322.79,158.40 338.11,158.40 338.11,158.40 353.43,158.40 353.43,147.20 368.75,147.20 368.75,147.20 384.07,147.20 384.07,136.00 399.39,136.00 399.39,136.00 414.71,136.00 414.71,136.00 430.04,136.00 430.04,124.80 445.36,124.80 445.36,124.80 460.68,124.80 460.68,113.60 476.00,113.60 476.00,113.60" fill="none" stroke="#B44319" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<circle cx="261.50" cy="180.80" r="3.5" fill="#B44319"/>
+<circle cx="476.00" cy="113.60" r="2.7" fill="#B44319"/>
+<text x="485.00" y="122.60" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">Free 12</text>
+<polyline points="261.50,158.40 261.50,124.80 246.18,124.80" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="242.18" y="128.80" text-anchor="end" font-size="10" font-weight="700" fill="#496075">First gap at N = 14</text>
+<polyline points="16.00,292.00 580.00,292.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="16.00" y="309.00" text-anchor="start" font-size="10" font-weight="400" fill="#496075">The first gap is 7 versus 6 frames. The exact long-run rates are 3/7 and 2/5, respectively.</text>
+</svg>

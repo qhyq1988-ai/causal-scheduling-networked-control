@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.npz binary
+evidence/public_eta_50ms.csv -text whitespace=cr-at-eol
+*.svg text eol=lf

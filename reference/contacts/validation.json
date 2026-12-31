@@ -1,0 +1,10 @@
+{
+  "total_graphs": 7,
+  "subsets": 3337,
+  "flow_entries": 864,
+  "potential_checks": 1105,
+  "rate_tests": 12,
+  "direct_horizons": 256,
+  "band": 768,
+  "certified_budgets": 49152
+}

@@ -1,0 +1,5 @@
+# CPython 3.12, full simulation and vector graphics
+numpy==2.3.5
+reportlab==4.4.10
+pillow==12.2.0
+charset-normalizer==3.4.4

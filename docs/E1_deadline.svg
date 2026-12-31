@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="318" viewBox="0 0 596 318" font-family="DejaVu Sans, Arial, sans-serif" role="img"><title>When does the second slot arrive in time?</title><desc>Both bits are released before slot 1. The first axis has a speed limit v and tolerance 1.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="16.00" y="24.00" text-anchor="start" font-size="12" font-weight="700" fill="#007365">E1</text>
+<text x="47.00" y="24.00" text-anchor="start" font-size="16" font-weight="700" fill="#132E44">When does the second slot arrive in time?</text>
+<text x="47.00" y="43.00" text-anchor="start" font-size="10.5" font-weight="400" fill="#496075">Both bits are released before slot 1. The first axis has a speed limit v and tolerance 1.</text>
+<text x="47.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#496075">Position</text>
+<text x="261.50" y="281.00" text-anchor="middle" font-size="10" font-weight="700" fill="#496075">Time relative to release</text>
+<polyline points="47.00,248.00 476.00,248.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="251.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">0</text>
+<polyline points="47.00,206.00 476.00,206.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="209.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">0.5</text>
+<polyline points="47.00,164.00 476.00,164.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="167.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">1</text>
+<polyline points="47.00,122.00 476.00,122.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="125.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">1.5</text>
+<polyline points="47.00,80.00 476.00,80.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="83.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">2</text>
+<polyline points="47.00,248.00 47.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="47.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">0</text>
+<polyline points="142.33,248.00 142.33,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="142.33" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">1</text>
+<polyline points="237.67,248.00 237.67,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="237.67" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">2</text>
+<polyline points="333.00,248.00 333.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="333.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">3</text>
+<polyline points="428.33,248.00 428.33,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="428.33" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">4</text>
+<polyline points="476.00,248.00 476.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="476.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">4.5</text>
+<polyline points="47.00,80.00 47.00,248.00 476.00,248.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="142.33,80.00 142.33,248.00" fill="none" stroke="#496075" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="138.33" y="93.00" text-anchor="end" font-size="10" font-weight="700" fill="#496075">slot 1</text>
+<polyline points="237.67,80.00 237.67,248.00" fill="none" stroke="#496075" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="233.67" y="93.00" text-anchor="end" font-size="10" font-weight="700" fill="#496075">slot 2</text>
+<polyline points="47.00,248.00 190.00,248.00 333.00,80.00 476.00,248.00" fill="none" stroke="#132E44" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="340.00" y="83.00" text-anchor="start" font-size="10" font-weight="700" fill="#132E44">reference</text>
+<polyline points="205.89,248.00 333.00,164.00 476.00,248.00" fill="none" stroke="#B44319" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="205.89" cy="248.00" r="3.5" fill="#B44319"/>
+<text x="485.00" y="122.00" text-anchor="start" font-size="11" font-weight="700" fill="#B44319">v = 3/4</text>
+<text x="485.00" y="138.00" text-anchor="start" font-size="10" font-weight="400" fill="#B44319">Due at 5/3</text>
+<text x="485.00" y="153.00" text-anchor="start" font-size="10" font-weight="400" fill="#B44319">2 paid</text>
+<polyline points="268.00,62.00 286.00,62.00" fill="none" stroke="#B44319" stroke-width="2" stroke-linejoin="round"/>
+<text x="291.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">v = 3/4</text>
+<polyline points="237.67,248.00 333.00,164.00 476.00,248.00" fill="none" stroke="#007365" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="237.67" cy="248.00" r="3.5" fill="#007365"/>
+<text x="485.00" y="178.00" text-anchor="start" font-size="11" font-weight="700" fill="#007365">v = 1</text>
+<text x="485.00" y="194.00" text-anchor="start" font-size="10" font-weight="400" fill="#007365">Due at 2</text>
+<text x="485.00" y="209.00" text-anchor="start" font-size="10" font-weight="400" fill="#007365">1 paid</text>
+<polyline points="378.00,62.00 396.00,62.00" fill="none" stroke="#007365" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="401.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#007365">v = 1</text>
+<polyline points="16.00,292.00 580.00,292.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="16.00" y="309.00" text-anchor="start" font-size="10" font-weight="400" fill="#496075">Equality is feasible. With truthful fields the fixed schedule pays twice at either speed.</text>
+</svg>

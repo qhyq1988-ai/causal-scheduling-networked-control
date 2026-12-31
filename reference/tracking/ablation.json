@@ -1,0 +1,141 @@
+{
+  "negative_codec_tests": 5,
+  "experiments": [
+    {
+      "profile": "extreme",
+      "variant": "Receiver",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.01956882074655411,
+      "slew": 18.346892931873686
+    },
+    {
+      "profile": "extreme",
+      "variant": "NoNear",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.023315482340276195,
+      "slew": 9.778134556998097
+    },
+    {
+      "profile": "extreme",
+      "variant": "NoFar",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.019440349040261956,
+      "slew": 17.812517408337154
+    },
+    {
+      "profile": "extreme",
+      "variant": "NoUpdate",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.029998820746554467,
+      "slew": 0.07723950169578941
+    },
+    {
+      "profile": "extreme",
+      "variant": "WrongIndex",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.04042882074655332,
+      "slew": 37.90316205211572
+    },
+    {
+      "profile": "sign_flip",
+      "variant": "Receiver",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.01899927576928695,
+      "slew": 16.8750164971065
+    },
+    {
+      "profile": "sign_flip",
+      "variant": "NoNear",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.02371486892944802,
+      "slew": 16.762516385763995
+    },
+    {
+      "profile": "sign_flip",
+      "variant": "NoFar",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.030136733436529395,
+      "slew": 26.250025656411555
+    },
+    {
+      "profile": "sign_flip",
+      "variant": "NoUpdate",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.025789254391182154,
+      "slew": 0.14689400776187078
+    },
+    {
+      "profile": "sign_flip",
+      "variant": "WrongIndex",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.03284165775573389,
+      "slew": 33.21565746447391
+    },
+    {
+      "profile": "forecast_edge",
+      "variant": "Receiver",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.01931918606678773,
+      "slew": 16.34064097334738
+    },
+    {
+      "profile": "forecast_edge",
+      "variant": "NoNear",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.026795300135659506,
+      "slew": 16.762516385764037
+    },
+    {
+      "profile": "forecast_edge",
+      "variant": "NoFar",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.03494145937377108,
+      "slew": 23.43752291070978
+    },
+    {
+      "profile": "forecast_edge",
+      "variant": "NoUpdate",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.02212199186282013,
+      "slew": 0.13870516022058688
+    },
+    {
+      "profile": "forecast_edge",
+      "variant": "WrongIndex",
+      "H": 30,
+      "packet_count": 5,
+      "task_peak": 0.02957199186282261,
+      "slew": 26.653151054705546
+    },
+    {
+      "profile": "public_v2",
+      "variant": "Receiver",
+      "H": 100,
+      "packet_count": 17,
+      "task_peak": 0.005112279412317677,
+      "slew": 5.146915157036656
+    },
+    {
+      "profile": "public_v2",
+      "variant": "NoUpdate",
+      "H": 100,
+      "packet_count": 17,
+      "task_peak": 0.0036775614723545125,
+      "slew": 0.027327112713440016
+    }
+  ]
+}

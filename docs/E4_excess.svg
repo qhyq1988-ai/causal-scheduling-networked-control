@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="318" viewBox="0 0 596 318" font-family="DejaVu Sans, Arial, sans-serif" role="img"><title>How large is the finite-horizon excess?</title><desc>Exact causal budget minus N/2 at powers of two. All intermediate horizons are in the CSV.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="16.00" y="24.00" text-anchor="start" font-size="12" font-weight="700" fill="#007365">E4</text>
+<text x="47.00" y="24.00" text-anchor="start" font-size="16" font-weight="700" fill="#132E44">How large is the finite-horizon excess?</text>
+<text x="47.00" y="43.00" text-anchor="start" font-size="10.5" font-weight="400" fill="#496075">Exact causal budget minus N/2 at powers of two. All intermediate horizons are in the CSV.</text>
+<text x="47.00" y="65.00" text-anchor="start" font-size="10" font-weight="700" fill="#496075">Excess frames</text>
+<text x="261.50" y="281.00" text-anchor="middle" font-size="10" font-weight="700" fill="#496075">Released batches N  (log scale)</text>
+<polyline points="47.00,248.00 476.00,248.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="251.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">0</text>
+<polyline points="47.00,224.00 476.00,224.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="227.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">2</text>
+<polyline points="47.00,200.00 476.00,200.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="203.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">4</text>
+<polyline points="47.00,176.00 476.00,176.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="179.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">6</text>
+<polyline points="47.00,152.00 476.00,152.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="155.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">8</text>
+<polyline points="47.00,128.00 476.00,128.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="131.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">10</text>
+<polyline points="47.00,104.00 476.00,104.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="107.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">12</text>
+<polyline points="47.00,80.00 476.00,80.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="39.00" y="83.50" text-anchor="end" font-size="10" font-weight="400" fill="#496075">14</text>
+<polyline points="47.00,248.00 47.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="47.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">2</text>
+<polyline points="113.00,248.00 113.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="113.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">8</text>
+<polyline points="179.00,248.00 179.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="179.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">32</text>
+<polyline points="245.00,248.00 245.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="245.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">128</text>
+<polyline points="311.00,248.00 311.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="311.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">512</text>
+<polyline points="377.00,248.00 377.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="377.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">2,048</text>
+<polyline points="476.00,248.00 476.00,252.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="476.00" y="264.00" text-anchor="middle" font-size="10" font-weight="400" fill="#496075">16,384</text>
+<polyline points="47.00,80.00 47.00,248.00 476.00,248.00" fill="none" stroke="#496075" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="47.00,236.00 80.00,224.00 113.00,224.00 146.00,212.00 179.00,200.00 212.00,200.00 245.00,188.00 278.00,176.00 311.00,164.00 344.00,152.00 377.00,140.00 410.00,128.00 443.00,104.00 476.00,80.00" fill="none" stroke="#007365" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="47.00" cy="236.00" r="3" fill="#007365"/>
+<circle cx="80.00" cy="224.00" r="3" fill="#007365"/>
+<circle cx="113.00" cy="224.00" r="3" fill="#007365"/>
+<circle cx="146.00" cy="212.00" r="3" fill="#007365"/>
+<circle cx="179.00" cy="200.00" r="3" fill="#007365"/>
+<circle cx="212.00" cy="200.00" r="3" fill="#007365"/>
+<circle cx="245.00" cy="188.00" r="3" fill="#007365"/>
+<circle cx="278.00" cy="176.00" r="3" fill="#007365"/>
+<circle cx="311.00" cy="164.00" r="3" fill="#007365"/>
+<circle cx="344.00" cy="152.00" r="3" fill="#007365"/>
+<circle cx="377.00" cy="140.00" r="3" fill="#007365"/>
+<circle cx="410.00" cy="128.00" r="3" fill="#007365"/>
+<circle cx="443.00" cy="104.00" r="3" fill="#007365"/>
+<circle cx="476.00" cy="80.00" r="3" fill="#007365"/>
+<circle cx="476.00" cy="80.00" r="2.7" fill="#007365"/>
+<text x="485.00" y="83.00" text-anchor="start" font-size="10" font-weight="700" fill="#007365">Nested  14</text>
+<polyline points="47.00,236.00 80.00,236.00 113.00,224.00 146.00,212.00 179.00,212.00 212.00,200.00 245.00,200.00 278.00,200.00 311.00,188.00 344.00,188.00 377.00,176.00 410.00,176.00 443.00,176.00 476.00,164.00" fill="none" stroke="#132E44" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<rect x="44.00" y="233.00" width="6" height="6" fill="#132E44"/>
+<rect x="77.00" y="233.00" width="6" height="6" fill="#132E44"/>
+<rect x="110.00" y="221.00" width="6" height="6" fill="#132E44"/>
+<rect x="143.00" y="209.00" width="6" height="6" fill="#132E44"/>
+<rect x="176.00" y="209.00" width="6" height="6" fill="#132E44"/>
+<rect x="209.00" y="197.00" width="6" height="6" fill="#132E44"/>
+<rect x="242.00" y="197.00" width="6" height="6" fill="#132E44"/>
+<rect x="275.00" y="197.00" width="6" height="6" fill="#132E44"/>
+<rect x="308.00" y="185.00" width="6" height="6" fill="#132E44"/>
+<rect x="341.00" y="185.00" width="6" height="6" fill="#132E44"/>
+<rect x="374.00" y="173.00" width="6" height="6" fill="#132E44"/>
+<rect x="407.00" y="173.00" width="6" height="6" fill="#132E44"/>
+<rect x="440.00" y="173.00" width="6" height="6" fill="#132E44"/>
+<rect x="473.00" y="161.00" width="6" height="6" fill="#132E44"/>
+<circle cx="476.00" cy="164.00" r="2.7" fill="#132E44"/>
+<text x="485.00" y="163.00" text-anchor="start" font-size="10" font-weight="700" fill="#132E44">8 inputs  7</text>
+<polyline points="47.00,236.00 80.00,236.00 113.00,224.00 146.00,224.00 179.00,212.00 212.00,212.00 245.00,200.00 278.00,200.00 311.00,200.00 344.00,188.00 377.00,188.00 410.00,188.00 443.00,176.00 476.00,176.00" fill="none" stroke="#B44319" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<circle cx="47.00" cy="236.00" r="2.2" fill="#B44319"/>
+<circle cx="80.00" cy="236.00" r="2.2" fill="#B44319"/>
+<circle cx="113.00" cy="224.00" r="2.2" fill="#B44319"/>
+<circle cx="146.00" cy="224.00" r="2.2" fill="#B44319"/>
+<circle cx="179.00" cy="212.00" r="2.2" fill="#B44319"/>
+<circle cx="212.00" cy="212.00" r="2.2" fill="#B44319"/>
+<circle cx="245.00" cy="200.00" r="2.2" fill="#B44319"/>
+<circle cx="278.00" cy="200.00" r="2.2" fill="#B44319"/>
+<circle cx="311.00" cy="200.00" r="2.2" fill="#B44319"/>
+<circle cx="344.00" cy="188.00" r="2.2" fill="#B44319"/>
+<circle cx="377.00" cy="188.00" r="2.2" fill="#B44319"/>
+<circle cx="410.00" cy="188.00" r="2.2" fill="#B44319"/>
+<circle cx="443.00" cy="176.00" r="2.2" fill="#B44319"/>
+<circle cx="476.00" cy="176.00" r="2.2" fill="#B44319"/>
+<circle cx="476.00" cy="176.00" r="2.7" fill="#B44319"/>
+<text x="485.00" y="184.00" text-anchor="start" font-size="10" font-weight="700" fill="#B44319">10 inputs  6</text>
+<polyline points="16.00,292.00 580.00,292.00" fill="none" stroke="#D6E1E6" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="16.00" y="309.00" text-anchor="start" font-size="10" font-weight="400" fill="#496075">Each curve uses its own legal graph. Only within-graph comparisons measure scheduling savings.</text>
+</svg>
