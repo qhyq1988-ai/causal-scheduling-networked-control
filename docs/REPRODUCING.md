@@ -12,6 +12,7 @@ Run `python run.py --out build/full` from the project root. Paths below are rela
 | rolling/ | Full value vectors, periods, small graphs, unrestricted-history tests and descriptive approximations |
 | contacts/ | Seven legal graphs, complete budgets for three graphs, rate tests and validation counts |
 | evidence/ | Input actually supplied to the two data-driven ablations |
+| diagnostics/ | Matched ablations and final-hold pairs in separate CSV files |
 | tables/ | Twelve CSV tables. Column names and exact fractions are preserved |
 | figures/ | Six pairs of PDF and SVG plots built from the current tables |
 | logs/ | One log per stage, including the interval certificate and integer potential test |
@@ -81,6 +82,12 @@ A period row (j,p,r) means that the full vector at j+p has the same finite suppo
 
 ![Binary heartbeat costs with three later releases allowed](E5_heartbeat.svg)
 
+### Ordinary closure and minimum decoding allowances
+
+[The fixed-delay check](../experiments/certificates/fixed_delay.py) compares two optimizations. The causal update keeps a set of possible pending suffixes. The fixed update keeps an entire family of sets, one family for a common remaining sequence of occupied masks. It prepends one mask for all observed branches. In both calculations a return of the entire normalized integer vector determines the rate and the finite-horizon increments. The code checks feasible support as well as finite entries.
+
+The test suite uses two inputs and delays up to two. Of 144 incidence patterns, 16 lack any feasible fixed mask. In 88 there is no linear gain. In 16 the first gain occurs at zero and in 24 at one. A separate seven-paid-letter example needs two. See logs/fixed_delay.log for the exact rational comparisons and the four-vertex transition test. This is a small-instance implementation. The family space grows rapidly with delay.
+
 ## E6 · Nonlinear joint
 
 [The interval certificate](../experiments/certificates/actuator.py) works with rational endpoints. [The joint calculation](../experiments/tracking/joint.py) cross-checks the three switched histories with two matrix evaluation methods and a separate gap-packing recursion. [The simulation](../experiments/tracking/simulate.py) and [the independent wire audit](../experiments/tracking/audit_replay.py) test sampled paths and packet logic. Continuous-time guarantees use the analytical enclosures.
@@ -89,7 +96,7 @@ A period row (j,p,r) means that the full vector at j+p has the same finite suppo
 
 Both joints start at q = 0.207, velocity zero and drive 19.62 sin(q). For each joint, q' = v, v' = -19.62 sin(q) - 0.4v + u, and u' is (w-u)/0.05 clipped to ±48. The angle limit is 0.5 and command and drive magnitudes are at most 12. The leader is r = 0.207 + z with zero initial displacement, velocity and acceleration. Applying the operator (d/dt + 0.5) three times to z gives an innovation bounded in magnitude by 0.00375. Both |q2-r| and |q2-q1| must stay within 0.02.
 
-The source uses a 50 ms grid and fixed local feedback. Initialization is charged. Ordinary generation dates lie on this grid and delivery takes 10–12 ms. The event engine uses integer ticks of one third of a microsecond. The codec takes microseconds. The leader has a piecewise constant innovation and closed-form propagation. Joint motion uses event-aligned fourth-order Runge–Kutta steps, nominally 2 ms. Five convergence tests also use 1 and 0.5 ms. A sampled maximum is diagnostic.
+The source uses a 50 ms grid and fixed local feedback. Initialization is charged. Ordinary generation dates lie on this grid and delivery takes 10–12 ms. The event engine uses integer ticks of one third of a microsecond. The codec takes microseconds. The leader has a piecewise constant innovation and closed-form propagation. Joint motion uses event-aligned fourth-order Runge–Kutta steps, nominally 2 ms. Five convergence tests also use 1 and 0.5 ms. The numerical maximum includes intermediate trial states at every right-hand-side evaluation. The equilibrium guarantee uses a separate continuous-time calculation. Decisions can use the current slot with no additional processing delay.
 
 The [80-bit codec](../experiments/tracking/wire_codec.py) uses big-endian fields. Initialization carries a signed 32-bit angle index, a 32-bit zero generation time and unsigned 16-bit sequence zero. Each regular frame has a signed 32-bit angle index, an unsigned 16-bit gap in slots, a signed 16-bit velocity index and an unsigned 16-bit sequence. The steps are 0.001 and 0.0025. Velocity uncertainty is bounded by 0.001 before rounding. Sequence wrap and zero gaps are rejected. The two recoded modes pack an extra index into the angle field. Only those modes change its meaning.
 
@@ -103,6 +110,14 @@ The [80-bit codec](../experiments/tracking/wire_codec.py) uses big-endian fields
 
 The initial report and two ordinary samples in fixed3 give three reports total. Its smooth transitions last 0.6 seconds. For time8 the first bridge starts 0.362 seconds after the snapshot and the second begins at age 1.9 seconds. Both last 0.4 seconds. The source needs eight reserved dates per ordinary time8 transmission, or 1+8(N-1) dates including initialization for N transmitted frames. The extra modes lead2 and bits4 are sensitivity tests.
 
+### Endpoint tests and selection
+
+[Endpoint calculations](../experiments/certificates/endpoints.py) use the same three pairs of histories as the original actuator check. The new tail caps are strict at 5.35, 5.30 and 5.27 seconds. Two independent alternating-series enclosures check the decimal inequalities. The first two gaps and disjoint pairs of later gaps give a strict necessary upper bound of 5.25 N + 1.55 seconds for N at least three. The CSV therefore uses floor plus one on inversion, including when the quotient is an integer. A two-frame truthful fixed policy must end before 12.07 s.
+
+For time8 the predictor still evaluates at age 6.24 s. Only the final hold can continue to age 6.25 s. The updated selector covers 12.55 + 5.85 (N − 2) seconds, counting initialization. This is a guarantee and does not establish the largest feasible endpoint. The legacy data in results/joint.json and the original certificate log are retained for regression. The main CSV and E6 plot use the sharper bounds. The original v1.0.0 comparison is available at its tag.
+
+[Final-hold checks](../experiments/tracking/final_hold.py) compare 12.55 s and 18.40 s with missions shorter by 0.01 s. There are four profiles at each horizon. Check generation times, arrival times, raw bytes and indices in addition to the reported frame count. The revised selector uses two and three frames. The previous rule would choose three and four at the same endpoints. See diagnostics/final_hold.csv. These paired checks are separate from the 314 replay records.
+
 ### Three kinds of evidence
 
 1. The interval calculations cover three indistinguishable-report constructions, all 137 regular grid gaps through 6.85 seconds and the shorter 136 candidate generation slots through 6.80 seconds. A separate two-world simulation compares the raw transcripts for all 65 grid points from 3.60 through 6.80 seconds. These pairs are separate from the following extended suite.
@@ -113,6 +128,14 @@ The 314 replay records store packets as generation tick, arrival tick, hexadecim
 
 ![Guaranteed joint bounds for selected horizons](E6_bounds.svg)
 
+### Receiver and peak definitions
+
+The analytic receiver follows the decoded bridge target y from the prescribed equilibrium. The replay also uses the local gain on the rounded second-joint angle, sampled every 50 ms. It adds −(16 + 4ν₂)(q₂ − y) − (6 + 0.4ν₂)(v₂ − ẏ) to the feedforward command. Both terms vanish on the exact nominal trajectory. On each constant-gain interval, uniqueness preserves that trajectory through the next sample. This reasoning does not extend the guarantee to perturbed starts.
+
+Of the 314 records, 64 form ambiguity pairs and 79 test perturbed starts. The 171 other equilibrium records include 51 time8, 35 bits3 and 15 fixed3 trials. The other 70 are split equally between lead2 and bits4. The 65 transcript pairs and the 17 ablations are separate calculations.
+
+The published sample_peak is the larger of the two tracking errors across all RK4 stage evaluations. Each of the 17 ablations is repeated without local feedback, using identical packets. The file diagnostics/peaks.csv includes both stage maxima, the feedback maximum at accepted step endpoints only, and the corresponding ideal-target diagnostics. Restricting the feedback calculation to endpoints changes five of the original values when rounded to seven decimals. No interpolation or sampled maximum is used to certify continuous-time tracking.
+
 ### Limits of the comparison
 
-For 12.08 through 12.54 seconds the two constructive upper bounds agree with their respective lower bounds at two causal and three fixed truthful frames. The recoded fixed alternative takes two. At 30 seconds the causal optimum is five and the fixed lower bound is six. At 100 seconds the causal interval is [15,17] and the fixed lower bound is 19. The last column of the bounds CSV subtracts the causal upper bound from the fixed lower bound. It is a guaranteed saving. None of the simulation traces alone certifies optimality.
+For 12.07 through 12.55 seconds the two constructive upper bounds agree with their respective lower bounds at two causal and three fixed truthful frames. The recoded fixed alternative takes two. At 30 seconds the causal optimum is five and the fixed lower bound is six. At 100 seconds the causal interval is [15,17] and the fixed lower bound is 19. The last column of the bounds CSV subtracts the causal upper bound from the fixed lower bound. It is a guaranteed saving. None of the simulation traces alone certifies optimality.

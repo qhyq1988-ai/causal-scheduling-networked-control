@@ -61,8 +61,13 @@ def common_close():
     rows = []
     expected = {4: (4, 4), 100: (77, 55), 256: (197, 134)}
     for n in range(1, 257):
-        pair = [(u + 4 * v + 4 * w) // 4 for u, v, w in zip(pair, [0] + pair, [0, 0] + pair)]
-        causal = [min((u + 16 * v) // 8, (u + 25 * v) // 10) for u, v in zip(causal, [0] + causal)]
+        pair = [
+            (u + 4 * v + 4 * w) // 4 for u, v, w in zip(pair, [0] + pair, [0, 0] + pair)
+        ]
+        causal = [
+            min((u + 16 * v) // 8, (u + 25 * v) // 10)
+            for u, v in zip(causal, [0] + causal)
+        ]
         fixed = [max(u // 10, 2 * v) for u, v in zip(fixed, [0] + fixed)]
         for b in range(n + 1):
             assert fixed[b] == (1 << b) // (10 ** (n - b))
@@ -74,14 +79,21 @@ def common_close():
             bc = next(i for i, x in enumerate(causal) if x)
             assert (bf, bc) == expected[n]
             print(
-                "nested: N, fixed, causal, saving, excess", n, bf, bc, bf - bc, bc - Fraction(n, 2)
+                "nested: N, fixed, causal, saving, excess",
+                n,
+                bf,
+                bc,
+                bf - bc,
+                bc - Fraction(n, 2),
             )
     assert pair[122:124] == [0, 2]
     return rows
 
 
 def write(name, header, rows):
-    with (Path("tables") / (name + ".csv")).open("w", encoding="utf8", newline="") as file:
+    with (Path("tables") / (name + ".csv")).open(
+        "w", encoding="utf8", newline=""
+    ) as file:
         wr = csv.writer(file, lineterminator="\n")
         wr.writerow(header.split())
         wr.writerows(rows)
@@ -108,7 +120,9 @@ def pulse():
         deadline = 3 - max(1 / speed, Fraction(3, 4))
         for free in [False, True]:
             laws = [
-                list(product((-1, 0, 1), repeat=2)) if free else list(product((-1, a), (-1, b)))
+                list(product((-1, 0, 1), repeat=2))
+                if free
+                else list(product((-1, a), (-1, b)))
                 for a, b in inputs
             ]
             fixed = causal = 3
@@ -124,9 +138,20 @@ def pulse():
                     fixed = min(fixed, cost)
             ref = data["recode" if free else "truth"]["optima"]
             case = "slow" if speed < 1 else "fast"
-            assert (fixed, causal) == (ref[case + "_fixed"][0], ref[case + "_causal"][0])
+            assert (fixed, causal) == (
+                ref[case + "_fixed"][0],
+                ref[case + "_causal"][0],
+            )
             assert fixed == 2 and causal == (2 if speed < 1 and not free else 1)
-            rows.append([str(speed), str(deadline), "free" if free else "truthful", fixed, causal])
+            rows.append(
+                [
+                    str(speed),
+                    str(deadline),
+                    "free" if free else "truthful",
+                    fixed,
+                    causal,
+                ]
+            )
     write("E1_pulses", "first_speed first_deadline payload fixed causal", rows)
 
 
@@ -136,7 +161,10 @@ def graphs():
     write(
         "E2_delay_one",
         "N k1 k2 k3 k4",
-        [[n] + [x if x != INF else "inf" for x in row] for n, row in enumerate(layers, 1)],
+        [
+            [n] + [x if x != INF else "inf" for x in row]
+            for n, row in enumerate(layers, 1)
+        ],
     )
     pair = data["curves"]["2-2"]
     assert pair[-1] == 123
@@ -188,11 +216,24 @@ def deadlines():
                 support = v >= 0
                 assert (v[1], support.sum()) == (rec["known"], rec["finite"])
                 norm = np.where(support, v - v[1], -1).astype("<i4")
-                assert hashlib.sha256(norm.tobytes()).hexdigest() == rec["normalized_sha256"]
+                assert (
+                    hashlib.sha256(norm.tobytes()).hexdigest()
+                    == rec["normalized_sha256"]
+                )
                 total += len(v) - 1
             assert np.array_equal(raw[j + p], np.where(raw[j] < 0, -1, raw[j] + r))
             rows.append(
-                [d, free, tail, j, p, r, e["rate"], int(sum(raw[j] >= 0)), int(sum(raw[-1] >= 0))]
+                [
+                    d,
+                    free,
+                    tail,
+                    j,
+                    p,
+                    r,
+                    e["rate"],
+                    int(sum(raw[j] >= 0)),
+                    int(sum(raw[-1] >= 0)),
+                ]
             )
             for n in range(257):
                 k = max(0, (n - j) // p)
@@ -227,19 +268,53 @@ def joint():
     bounds = read("results/joint")["budgets"]
     for t, lo, hi, fl, gap in bounds:
         assert lo <= hi and gap == fl - hi
-    write("E6_bounds", "seconds causal_lower causal_upper fixed_lower saving_lower", bounds)
+    # The original joint.json is an independent, conservative regression.
+    # Strict T < 5.25*N + 1.55 for N >= 3 requires floor plus one, also at equality.
+    from math import ceil
+
+    archived = {int(1000 * Fraction(str(row[0]))): row[1:] for row in bounds}
+    revised = []
+    for ms in sorted(set(archived) | {12070, 12550, 12551, 17300, 18390, 18400, 18401}):
+        assert 12070 <= ms <= 1000000
+        lo = 1 + ceil((ms - Fraction("6866.886")) / 6800)
+        assert lo == 1 + ceil((ms - Fraction("6866.884")) / 6800)
+        hi = 2 + max(0, ceil(Fraction(ms - 12550, 5850)))
+        fl = max(3, 1 + (ms - 1550) // 5250)
+        if ms in archived:
+            old_lo, old_hi, old_fl, _ = archived[ms]
+            assert lo == old_lo and hi <= old_hi and fl >= old_fl
+        assert lo <= hi
+        revised.append([f"{ms // 1000}.{ms % 1000:03d}", lo, hi, fl, fl - hi])
+    write(
+        "E6_bounds",
+        "seconds causal_lower causal_upper fixed_lower saving_lower",
+        revised,
+    )
     exp = read("results/ablation")["experiments"]
     assert len(exp) == 17
     write(
         "E6_ablation",
         "profile method seconds frames sample_peak",
         (
-            [e["profile"], e["variant"], e["H"], e["packet_count"], format(e["task_peak"], ".7f")]
+            [
+                e["profile"],
+                e["variant"],
+                e["H"],
+                e["packet_count"],
+                format(e["task_peak"], ".7f"),
+            ]
             for e in exp
         ),
     )
     trials = read("results/replays")
     assert len(trials) == 314 and sum(len(r["packets"]) for r in trials) == 1102
+    tracking = [r for r in trials if r["method"] != "mask"]
+    nominal = [r for r in tracking if not any(r["ic"])]
+    assert len(trials) - len(tracking) == 64 and len(tracking) - len(nominal) == 79
+    assert [
+        sum(r["method"] == m for r in nominal)
+        for m in ["time8", "bits3", "fixed3", "lead2", "bits4"]
+    ] == [51, 35, 15, 35, 35]
     write(
         "E6_trials",
         "case tag method seconds mesh equilibrium frames purpose",

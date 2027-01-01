@@ -11,7 +11,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 for font, file in [("Regular", "Vera.ttf"), ("Bold", "VeraBd.ttf")]:
-    pdfmetrics.registerFont(TTFont(font, str(Path(reportlab.__file__).parent / "fonts" / file)))
+    pdfmetrics.registerFont(
+        TTFont(font, str(Path(reportlab.__file__).parent / "fonts" / file))
+    )
 INK = "#132E44"
 TEAL = "#007365"
 ORANGE = "#B44319"
@@ -73,7 +75,10 @@ def start(file, title, desc, unit, xunit):
     global c, svg, name
     name = file
     c = canvas.Canvas(
-        str(OUT / (name + ".pdf")), pagesize=(W, H), invariant=1, initialFontName="Regular"
+        str(OUT / (name + ".pdf")),
+        pagesize=(W, H),
+        invariant=1,
+        initialFontName="Regular",
     )
     c.setTitle(title)
     c.setAuthor("Causal scheduling research project")
@@ -99,8 +104,13 @@ def finish(note):
 
 def axes(a, b, u, xticks, yticks):
     global X, Y
-    X = lambda x: L + (R - L) * (float(x) - a) / (b - a)
-    Y = lambda y: BASE - (BASE - TOP) * float(y) / u
+
+    def X(x):
+        return L + (R - L) * (float(x) - a) / (b - a)
+
+    def Y(y):
+        return BASE - (BASE - TOP) * float(y) / u
+
     for y in yticks:
         line([(L, Y(y)), (R, Y(y))])
         text(L - 8, Y(y) + 3.5, f"{y:g}", GREY, 10, False, 2)
@@ -152,7 +162,9 @@ for j, (v, col, lab) in enumerate([("3/4", ORANGE, "5/3"), ("1", TEAL, "2")]):
     text(485, 138 + j * 56, "Due at " + lab, col, 10)
     text(485, 153 + j * 56, row["causal"] + " paid", col, 10)
     legend(268 + 110 * j, 65, "v = " + v, col, () if j == 0 else (5, 3))
-finish("Equality is feasible. With truthful fields the fixed schedule pays twice at either speed.")
+finish(
+    "Equality is feasible. With truthful fields the fixed schedule pays twice at either speed."
+)
 
 d = dataset("E2_nested")
 start(
@@ -163,7 +175,10 @@ start(
     "Released batches N",
 )
 axes(0, 256, 200, ticks(0, 64, 128, 192, 256), [0, 50, 100, 150, 200])
-for key, label, col, style in [("fixed", "Fixed", INK, (5, 3)), ("causal", "Causal", TEAL, ())]:
+for key, label, col, style in [
+    ("fixed", "Fixed", INK, (5, 3)),
+    ("causal", "Causal", TEAL, ()),
+]:
     curve([(int(r["N"]), int(r[key])) for r in d], col, style)
     endpoint(int(d[-1][key]), label + " " + d[-1][key], col)
 text(R + 9, 113, d[-1]["saving"] + " saved", ORANGE, 11, True)
@@ -201,7 +216,13 @@ start(
     "Excess frames",
     "Released batches N  (log scale)",
 )
-axes(1, 14, 14, [(i, f"{2**i:,}") for i in (1, 3, 5, 7, 9, 11, 14)], [0, 2, 4, 6, 8, 10, 12, 14])
+axes(
+    1,
+    14,
+    14,
+    [(i, f"{2**i:,}") for i in (1, 3, 5, 7, 9, 11, 14)],
+    [0, 2, 4, 6, 8, 10, 12, 14],
+)
 for key, lab, col, dash, shape, shift in [
     ("nested", "Nested", TEAL, (), "circle", 0),
     ("8_16", "8 inputs", INK, (6, 3), "square", -4),
@@ -232,7 +253,10 @@ for free, lab, col, style, shift in [
     a = [
         (int(r["N"]), int(r["causal"]))
         for r in d
-        if r["D"] == "3" and r["free"] == free and r["heartbeat"] == "1" and int(r["N"]) <= 28
+        if r["D"] == "3"
+        and r["free"] == free
+        and r["heartbeat"] == "1"
+        and int(r["N"]) <= 28
     ]
     pts = [(0, 0)]
     for x, y in a[1:]:
@@ -254,9 +278,15 @@ start(
     "Frames incl. initialization",
     "Mission duration in seconds",
 )
-chosen = [r for r in d if r["seconds"] in ("12.08", "12.54", "18", "30", "60", "100")]
+chosen = [r for r in d if float(r["seconds"]) in (12.07, 12.55, 18, 30, 60, 100)]
 assert len(chosen) == 6
-axes(-0.5, 5.5, 20, list(enumerate(r["seconds"] for r in chosen)), [0, 5, 10, 15, 20])
+axes(
+    -0.5,
+    5.5,
+    20,
+    list(enumerate(f"{float(r['seconds']):g}" for r in chosen)),
+    [0, 5, 10, 15, 20],
+)
 for i, r in enumerate(chosen):
     lo, hi, fl = [int(r[k]) for k in ("causal_lower", "causal_upper", "fixed_lower")]
     x = X(i)
@@ -264,7 +294,15 @@ for i, r in enumerate(chosen):
     for a in (lo, hi):
         mark(x - 7, Y(a), TEAL, 3.1)
     mark(x + 7, Y(fl), ORANGE, 3, "square")
-    text(x - 14, Y((lo + hi) / 2) + 3, str(lo) if lo == hi else f"{lo}-{hi}", TEAL, 10, True, 2)
+    text(
+        x - 14,
+        Y((lo + hi) / 2) + 3,
+        str(lo) if lo == hi else f"{lo}-{hi}",
+        TEAL,
+        10,
+        True,
+        2,
+    )
     text(x + 14, Y(fl) + 3, fl, ORANGE, 10, True)
 legend(252, 65, "Causal bounds", TEAL)
 mark(396, 62, ORANGE, 3, "square")

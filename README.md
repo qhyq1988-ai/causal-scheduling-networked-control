@@ -10,6 +10,13 @@ A fixed schedule can be irregular. Its occupied slots are chosen in advance. A c
 
 On the same ten-command graph, 256 sequential releases require 197 fixed transmissions or 134 causal transmissions. The saving is 63. Subtracting the linear benchmark of 128 from the causal cost answers a different question and gives 6.
 
+## Changes in v1.1.0
+
+- [Fixed and causal waiting times](experiments/certificates/fixed_delay.py) compare complete normalized value vectors on 144 binary graphs and check a seven-letter case by all eight transitions.
+- [The joint bounds](reference/tables/E6_bounds.csv) now include both closed endpoints, 12.07 and 12.55 seconds. The prediction age stays at 6.24 seconds. One extra hundredth of a second is certified for the final hold only.
+- The full run checks 17 paired feedback ablations and eight pairs of mission horizons. See the [protocol and peak definitions](docs/REPRODUCING.md#receiver-and-peak-definitions) for the interpretation of intermediate RK4 states.
+- The original [v1.0.0 snapshot](https://github.com/qhyq1988-ai/causal-scheduling-networked-control/releases/tag/v1.0.0) remains available. Existing replay records and E1–E5 reference data are unchanged.
+
 ## Reproduce from a clean checkout
 
 Use 64-bit CPython 3.12 with assertions enabled. No solver, GPU or account is needed. Install the pinned packages once. The calculation then runs offline. Use a writable directory with a new name for each run.
@@ -17,7 +24,7 @@ Use 64-bit CPython 3.12 with assertions enabled. No solver, GPU or account is ne
 ```sh
 git clone https://github.com/qhyq1988-ai/causal-scheduling-networked-control.git
 cd causal-scheduling-networked-control
-git checkout v1.0.0
+git checkout v1.1.0
 python -m venv .venv
 ```
 
@@ -45,12 +52,12 @@ Success prints **PASS E1-E6** and writes [the run record](docs/REPRODUCING.md#ou
 
 - In the two-axis pulse task, the first bit becomes due exactly at the second slot when the first speed is 1. A truthful causal encoder pays once. At speed 0.999 it pays twice. The fixed optimum stays at two.
 - For one binary arrival per ordinary slot, closing immediately at the last slot costs N even with a long decoding allowance. With one optional charged heartbeat and delay three, truthful and free payloads first differ at N = 14, at seven and six payments. At delay four both limiting rates are 1/3.
-- For the joint task on [12.08, 12.54] seconds, truthful causal and fixed designs need two and three frames, including initialization. Permitting a prediction index in the fixed angle field reduces that fixed optimum to two. For 100 seconds with truthful fields the causal optimum is only bracketed between 15 and 17, with a fixed lower bound of 19.
+- For the joint task on [12.07, 12.55] seconds, truthful causal and fixed designs need two and three frames, including initialization. Permitting a prediction index in the fixed angle field reduces that fixed optimum to two. For 100 seconds with truthful fields the causal optimum is only bracketed between 15 and 17, with a fixed lower bound of 19.
 
 ## Scope and reuse
 
 Read the [experimental protocol and data dictionary](docs/REPRODUCING.md) for inputs, stopping rules, assumptions, tolerances and limitations. The full-state calculations and rational enclosures verify finite claims. The asymptotic classifications require mathematical arguments beyond these plotted curves. The joint results use simulated physics. Some additional tests intentionally perturb the equilibrium or test ambiguity instead of tracking.
 
-The original research software is distributed under the [MIT license](LICENSE). The [derived input profile](evidence/README.md) uses [UR3 CobotOps](https://doi.org/10.24432/C5J891) under CC BY 4.0 with separate attribution and reconstruction instructions. Only two sensitivity runs use that waveform. No robot hardware was used.
+The original research software is distributed under the [MIT license](LICENSE). The [derived input profile](evidence/README.md) uses [UR3 CobotOps](https://doi.org/10.24432/C5J891) under CC BY 4.0 with separate attribution and reconstruction instructions. Two sensitivity cases and their matched diagnostics use that waveform. No robot hardware was used.
 
 For a reproducible citation, identify the repository, tag, exact commit and experiment group. This repository contains research software and data. It makes no claim of journal publication. Development and verification of the reproduction package used OpenAI Codex.

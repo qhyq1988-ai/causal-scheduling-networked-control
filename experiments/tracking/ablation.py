@@ -35,6 +35,31 @@ class WrongIndex(Receiver):
 
 
 res = []
+checks = []
+
+
+def paired(seconds, profile, name, mesh, ctrl):
+    # Same command trace. The sender cannot observe the receiver.
+    diag = {}
+    z = simulate("time8", seconds, profile, name, mesh, receiver=ctrl, diagnostics=diag)
+    ff = simulate("time8", seconds, profile, name, mesh, receiver=ctrl, feedback=False)
+    assert [p[:3] for p in z["packets"]] == [p[:3] for p in ff["packets"]]
+    full_peak, ff_peak = (max(x["peaks"][:2]) for x in (z, ff))
+    assert abs(full_peak - ff_peak) <= 1e-9
+    checks.append(
+        [
+            name,
+            ctrl.__name__,
+            full_peak,
+            ff_peak,
+            diag["accepted"],
+            diag["ideal_stage"],
+            diag["ideal_accepted"],
+        ]
+    )
+    return z
+
+
 for name, profile in [
     ("extreme", [(0, J)]),
     ("sign_flip", [(0, -J), (5.9, J), (13, -J), (24, J)]),
@@ -42,7 +67,7 @@ for name, profile in [
 ]:
     base = None
     for ctrl in [Receiver, NoNear, NoFar, NoUpdate, WrongIndex]:
-        z = simulate("time8", 30, profile, name, 0.001, receiver=ctrl)
+        z = paired(30, profile, name, 0.001, ctrl)
         wire = [p[:3] for p in z["packets"]]
         if base is None:
             base = wire
@@ -58,9 +83,12 @@ for name, profile in [
             )
         )
 with open("evidence/public_eta_50ms.csv") as f:
-    profile = [(F(row["time_seconds"]), float(F(row["eta_exact"]))) for row in csv.DictReader(f)]
+    profile = [
+        (F(row["time_seconds"]), float(F(row["eta_exact"])))
+        for row in csv.DictReader(f)
+    ]
 for ctrl in [Receiver, NoUpdate]:
-    z = simulate("time8", 100, profile, "public_v2", 0.002, receiver=ctrl)
+    z = paired(100, profile, "public_v2", 0.002, ctrl)
     res.append(
         dict(
             profile="public_v2",
@@ -71,6 +99,26 @@ for ctrl in [Receiver, NoUpdate]:
             slew=z["peaks"][-1],
         )
     )
+assert len(checks) == 17
+with Path("diagnostics/peaks.csv").open("w", encoding="utf8", newline="") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(
+        [
+            "profile",
+            "method",
+            "feedback_stage",
+            "feedforward_stage",
+            "feedback_accepted",
+            "ideal_stage",
+            "ideal_accepted",
+        ]
+    )
+    w.writerows(checks)
+print("Maximum feedback vs feedforward change", max(abs(r[2] - r[3]) for r in checks))
+print(
+    "Changed after rounding to seven places (step endpoints only)",
+    sum(round(r[2], 7) != round(r[4], 7) for r in checks),
+)
 # Codec boundary checks: explicit F generation ticks, header, leap over one unused slot.
 e = Encoder()
 h = e.emit(0, 207)
@@ -97,6 +145,7 @@ tests = [
 assert sum(tests) == 5
 # Slot changes can be valid on the wire; the protocol cannot detect an untruthful sender by itself.
 Path("results/ablation.json").write_text(
-    json.dumps({"negative_codec_tests": sum(tests), "experiments": res}, indent=2) + "\n"
+    json.dumps({"negative_codec_tests": sum(tests), "experiments": res}, indent=2)
+    + "\n"
 )
 print([(v["profile"], v["variant"], round(v["task_peak"], 7)) for v in res])

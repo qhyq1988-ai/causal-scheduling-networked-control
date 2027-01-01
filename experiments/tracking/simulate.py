@@ -34,7 +34,11 @@ def premise(c):
     y = 0.001 * c
     return max(
         0.0,
-        min(1.0, ((math.sin(y) / y if y else 1.0) - 2 * math.sin(0.5)) / (1 - 2 * math.sin(0.5))),
+        min(
+            1.0,
+            ((math.sin(y) / y if y else 1.0) - 2 * math.sin(0.5))
+            / (1 - 2 * math.sin(0.5)),
+        ),
     )
 
 
@@ -71,8 +75,12 @@ spec = {
 
 
 def nframes(method, H):
-    m, s, p, d, e, a, l = spec[method]
-    return 2 + max(0, (ticks(H) - ticks(s - l) - ticks(d) + ticks(p) - 1) // ticks(p))
+    m, s, p, d, e, a, lookback = spec[method]
+    # Prediction age stays at 6.24 s. Only the final hold of time8 is extended.
+    last = ticks(d) + (ticks(0.01) if method == "time8" else 0)
+    return 2 + max(
+        0, (ticks(H) - ticks(s - lookback) - last + ticks(p) - 1) // ticks(p)
+    )
 
 
 def sig(t):
@@ -126,7 +134,12 @@ class Receiver:
             k = (g - grid) // SLOT
             assert 0 <= k < m
         start = grid - ticks(lead)
-        self.emit(grid + (0 if a else (m - 1) * SLOT) + 36000, 5, "bridge", (code * 0.001, 0.4))
+        self.emit(
+            grid + (0 if a else (m - 1) * SLOT) + 36000,
+            5,
+            "bridge",
+            (code * 0.001, 0.4),
+        )
         self.emit(start + ticks(1.9), 5, "bridge", (Q + (2 * k + 1 - m) * e, 0.4))
 
     def bridge(self, t, data):
@@ -151,6 +164,9 @@ def simulate(
     noise="alt",
     gmask=None,
     receiver=Receiver,
+    *,
+    feedback=True,
+    diagnostics=None,
 ):
     end = ticks(H)
     step = ticks(mesh)
@@ -168,15 +184,17 @@ def simulate(
     for t in range(0, end + 1, SLOT):
         emit(t, 1, "grid")
     changes = [[ticks(t), float(w)] for t, w in switches if ticks(t) <= end]
-    assert all(abs(w) <= J for t, w in changes) and changes == sorted(changes, key=lambda x: x[0])
+    assert all(abs(w) <= J for t, w in changes) and changes == sorted(
+        changes, key=lambda x: x[0]
+    )
     for t, w in changes:
         emit(t, 0, "innovation", w)
     emit(0, 3, "send", 0)
     emit(end, 8, "end")
     if method in spec:
-        m, s, p, d, e, a, l = spec[method]
+        m, s, p, d, e, a, lookback = spec[method]
         for j in range(nframes(method, H) - 1):
-            emit(ticks(s - l) + j * ticks(p), 2, "decide", j)
+            emit(ticks(s - lookback) + j * ticks(p), 2, "decide", j)
     elif method == "mask":
         emit(ticks(gmask), 3, "send", 0)
     elif method == "fixed3":
@@ -208,6 +226,10 @@ def simulate(
         dr = c - 0.5 * z
         acc = f - c + 0.25 * z
         Y, D, E, F3 = rx.value(t)
+        if diagnostics is not None:
+            diagnostics["ideal_stage"] = max(
+                diagnostics.get("ideal_stage", 0.0), abs(Y - r), abs(Y - q)
+            )
         n, h = gains
         a1 = (
             acc
@@ -221,9 +243,9 @@ def simulate(
             + 19.62 * math.sin(Y)
             + 0.4 * D
             + 0.05 * (F3 + 19.62 * math.cos(Y) * D + 0.4 * E)
-            - (16 + 4 * h) * (b - Y)
-            - (6 + 0.4 * h) * (vv - D)
         )
+        if feedback:
+            a2 = a2 - (16 + 4 * h) * (b - Y) - (6 + 0.4 * h) * (vv - D)
         s1 = (sat(a1, 12.0) - u) * 20
         s2 = (sat(a2, 12.0) - uu) * 20
         for i, z1 in enumerate(
@@ -266,6 +288,15 @@ def simulate(
                 for v, a0, b0, c0, d0 in zip(y, a1, a2, a3, a4)
             )
             now += h
+            if diagnostics is not None:
+                r_after = Q + leader(now)[0]
+                target = rx.value(now)[0]
+                for key, angle in (("accepted", y[3]), ("ideal_accepted", target)):
+                    diagnostics[key] = max(
+                        diagnostics.get(key, 0.0),
+                        abs(angle - r_after),
+                        abs(angle - y[0]),
+                    )
         if typ == "innovation":
             x = leader(now)
             origin = now
@@ -279,12 +310,14 @@ def simulate(
             before = time.perf_counter_ns()
             idx, forecast = choose(snap, m, d, e)
             ns = time.perf_counter_ns() - before
-            gen = now + ticks(l) + (0 if a else idx * SLOT)
+            gen = now + ticks(lookback) + (0 if a else idx * SLOT)
             emit(gen, 3, "send", idx if a else 0)
             decisions.append([now, forecast, idx, gen, ns])
         elif typ == "send":
             assert now % SLOT == 0 and now < end
-            er = {"alt": 1 if (now // SLOT) % 2 == 0 else -1, "+": 1, "-": -1, "0": 0}[noise]
+            er = {"alt": 1 if (now // SLOT) % 2 == 0 else -1, "+": 1, "-": -1, "0": 0}[
+                noise
+            ]
             code = ca * (2**a) + item if now > 0 and method in spec and a else ca
             vel = quantize_velocity(y[1], F(er, 1000)) if now else None
             raw = tx.emit(now // 3, code, vel)
@@ -380,12 +413,17 @@ def main():
             ("minus", [(0, -J)]),
             ("zero", [(0, 0)]),
             ("flip", [(i * 5.833, (-1) ** i * J) for i in range(int(H / 5.833) + 1)]),
-            ("stressed", [(0, 1e-8), (6.3, J), (12, -J), (21, J), (39, -J), (57, J), (87, -J)]),
+            (
+                "stressed",
+                [(0, 1e-8), (6.3, J), (12, -J), (21, J), (39, -J), (57, J), (87, -J)],
+            ),
         ]:
             for method in ("time8", "lead2", "bits3", "bits4", "fixed3"):
                 if method == "fixed3" and H > 13.7:
                     continue
-                add(method, H, changes, name, delay="sweep" if name == "flip" else "max")
+                add(
+                    method, H, changes, name, delay="sweep" if name == "flip" else "max"
+                )
         print("horizon", H, "runs", len(rec), flush=True)
     for method in ("time8", "lead2", "bits3", "bits4", "fixed3"):
         for m in [0.002, 0.001, 0.0005]:
@@ -398,7 +436,9 @@ def main():
                 ic=(1, 1, -1, -1, -1, 1),
                 delay="fraction",
             )
-    Path("results/replays.json").write_text(json.dumps(rec, separators=(",", ":")) + "\n")
+    Path("results/replays.json").write_text(
+        json.dumps(rec, separators=(",", ":")) + "\n"
+    )
     print("Replays completed", len(rec))
 
 
